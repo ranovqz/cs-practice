@@ -3,7 +3,7 @@ import sys
 from stats import average_by_city, parse_record, read_valid, warmest_city
 
 
-def main():
+def main() -> None:
     lines = sys.stdin.read().splitlines()
 
     records = read_valid(lines)
