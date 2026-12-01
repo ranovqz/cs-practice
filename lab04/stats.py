@@ -54,4 +54,18 @@ def average_by_city(records: list[dict]):
 
     return {city: round(totals[city] / counts[city], 1) for city in totals}
 
+def warmest_city(records: list[dict]):
+    if not records:
+        raise ValueError("Нет корректных записей")
+
+    averages = average_by_city(records)
+    best_city = ""
+    best_avg = float("-inf")
+
+    for city, avg in averages.items():
+        if avg > best_avg or (avg == best_avg and city < best_city):
+            best_city = city
+            best_avg = avg
+
+    return best_city
 
